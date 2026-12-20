@@ -3,12 +3,9 @@
 # Simulator probe. Libraries whose input fingerprint is unchanged are restored
 # from the stage cache and skipped (scripts/build.sh), so most PRs rebuild
 # only what they touch.
-name: CI
+name: Full source build (manual)
 
 on:
-  pull_request:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       reproduce_all:
@@ -28,8 +25,7 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 150
     env:
-      # The toolchain the published artifacts are built with (PROVENANCE.md
-      # records it); a different Xcode or SDK gives different bytes.
+      # Upstream v1.0.3 toolchain; this is not the Pocket packaging path.
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       HEELER_NATIVES_CACHE_DIR: ${{ github.workspace }}/.natives-cache
     steps:

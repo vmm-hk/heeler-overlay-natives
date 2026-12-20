@@ -13,11 +13,10 @@ DEPLOYMENT_TARGET="18.0"
 
 # Go toolchain used to build libtailscale, downloaded and verified; the host's
 # own Go installation is never used.
-GO_VERSION="go1.27.1"
-GO_URL="https://go.dev/dl/go1.27.1.darwin-arm64.tar.gz"
-GO_SHA256="ee215d57e0ec269c60cc9ceca68e6bda321ba9ee5afe24f4b0988703c2d87d12"
-# No GOEXPERIMENT: tailscale.com v1.104.1 builds with Go 1.27's default
-# encoding/json/v2.
+GO_VERSION="go1.27.4"
+GO_URL="https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz"
+GO_SHA256="91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4"
+# No GOEXPERIMENT: use Go 1.27's default encoding/json/v2.
 
 # libtailscale: submodule upstream/libtailscale, main d1dc45d (binding version
 # 0.2.0; its first commit with the fix for tailscale_getremoteaddr returning
@@ -26,14 +25,13 @@ LIBTAILSCALE_REPO="https://github.com/tailscale/libtailscale"
 LIBTAILSCALE_COMMIT="d1dc45d039edb7759ecbee6ba2aea0c4bca884b8"
 # The commit's go.mod requires tailscale.com v1.104.1; the build replaces its
 # go.mod and go.sum with native/tailscale/go.mod and go.sum
-# (`go get tailscale.com@v1.104.1 && go mod tidy` in that tree with
-# heeler_tailscale.go added; identical to the commit's own), which pin
-# tailscale.com and every transitive module; module hashes are verified by
-# that go.sum.
+# (`go get tailscale.com@v1.106.7 && go mod tidy` in that tree with
+# heeler_tailscale.go added), which pin tailscale.com and every transitive
+# module; module hashes are verified by that go.sum.
 LIBTAILSCALE_UPSTREAM_TAILSCALE_VERSION="v1.104.1"
-TAILSCALE_MODULE_VERSION="v1.104.1"
-LIBTAILSCALE_GO_MOD_SHA256="71b27d3e43394c4722730e1e08a23afff48a691eb1ebec5552dcb7c60bff13d9"
-LIBTAILSCALE_GO_SUM_SHA256="5bd4b5552ddc90f28560bcf155b9384683bfe2df2c60667d831a612794ebc85a"
+TAILSCALE_MODULE_VERSION="v1.106.7"
+LIBTAILSCALE_GO_MOD_SHA256="c19854f13e0eb9cd43a90eaf97f524455faeca90d20d79e9cd80964fd460ae89"
+LIBTAILSCALE_GO_SUM_SHA256="996e92ac046d405fab22d6af7993adaa4ee14d232b6b63c2a58716b98f032c59"
 
 # ---------------------------------------------------------------------------
 # ZeroTier: libzt (ZeroTierOne + lwIP) as CZeroTier

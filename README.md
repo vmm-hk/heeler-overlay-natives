@@ -1,5 +1,10 @@
 # heeler-overlay-natives
 
+**Herdr Pocket fork.** For v1.0.4 follow [the Pocket build instructions](POCKET.md),
+not the upstream release steps below. This fork updates Tailscale to 1.106.7
+and redistributes the original ZeroTier and EasyTier binaries from
+[upstream v1.0.3](https://github.com/Ylarod/heeler-overlay-natives/tree/v1.0.3).
+
 The native libraries behind [Heeler](https://github.com/ZingerLittleBee/Heeler)'s
 in-process overlay networks, built from pinned upstream sources into static
 XCFrameworks and published as a Swift package:
@@ -20,8 +25,8 @@ the native code, its patches, and the build.
 | Component | Pin | Where |
 | --- | --- | --- |
 | libtailscale | commit `d1dc45d039edb7759ecbee6ba2aea0c4bca884b8`, binding version 0.2.0 (no tags upstream) | submodule `upstream/libtailscale` |
-| tailscale.com | `v1.104.1` (the same as libtailscale's own go.mod) | `native/tailscale/go.mod`, `go.sum` |
-| Go | `go1.27.1` darwin-arm64, SHA-256 verified download | `sources.lock` |
+| tailscale.com | `v1.106.7` (overrides `v1.104.1` in libtailscale's own `go.mod`) | `native/tailscale/go.mod`, `go.sum` |
+| Go | `go1.27.4` darwin-arm64, SHA-256 verified download | `sources.lock` |
 | libzt | tag `1.16.2`, commit `7e5d0f99a2de81c45faa28e44289bcd19d933bf2` (Ylarod/libzt: zerotier/libzt main `a707ea6` plus ZeroTierOne 1.16.2, blocking `zts_node_stop`, opt-in metrics) | submodule `upstream/libzt` |
 | ZeroTierOne | 1.16.2, commit `fc5c3ec22090b5b2a0f274e863651fe9ca489bf4` | libzt's submodule `ext/ZeroTierOne` |
 | lwIP | commit `32708c0a8b140efb545cc35101ee5fdeca6d6489` (joseph-henry/lwip, STABLE-2_1_x) | libzt's submodule `ext/lwip` |
